@@ -1,7 +1,7 @@
 # 1. CONFIGURAÇÃO: Define o preço limite desejado
-SET PrecoLimite TO 280
+SET PrecoLimite TO 400
 # 2. EXTRAÇÃO: Abre a página do produto e captura o preço
-WebAutomation.LaunchEdge.LaunchEdge Url: $'''https://www.amazon.com.br/dp/B09B8QFYZ2?lv=shuf&hvlocphy=9102250&hvptwo=&mcid=b6b98e9293d535fe8d31ed6c9d07b55b&hvnetw=g&hvadid=709965262043&language=pt_BR&hvpone=&hvlocint=&hvcampaign=21592576295&hvpos=&hvdev=c&hvdvcmdl=&hvocijid=14599996728413306088-B09B8QFYZ2-&hvqmt=&hvexpln=0&hvtargid=pla-2088602433561&hvrand=14599996728413306088&channelId=425&plpRedirect=mhFallback''' ClearCache: False ClearCookies: False WindowState: WebAutomation.BrowserWindowState.Maximized WaitForPageToLoadTimeout: 60 Timeout: 60 PiPUserDataFolderMode: WebAutomation.PiPUserDataFolderModeEnum.AutomaticProfile TargetDesktop: $'''{\"DisplayName\":\"Computador local\",\"Route\":{\"ServerType\":\"Local\",\"ServerAddress\":\"\"},\"DesktopType\":\"local\"}''' BrowserInstance=> Browser
+WebAutomation.LaunchEdge.LaunchEdge Url: $'''https://www.amazon.com.br/dp/B09B8QFYZ2''' ClearCache: False ClearCookies: False WindowState: WebAutomation.BrowserWindowState.Maximized WaitForPageToLoadTimeout: 60 Timeout: 60 PiPUserDataFolderMode: WebAutomation.PiPUserDataFolderModeEnum.AutomaticProfile TargetDesktop: $'''{\"DisplayName\":\"Computador local\",\"Route\":{\"ServerType\":\"Local\",\"ServerAddress\":\"\"},\"DesktopType\":\"local\"}''' BrowserInstance=> Browser
 WebAutomation.ExtractData.ExtractSingleValue BrowserInstance: Browser ExtractionParameters: {[$'''html > body > div:eq(0) > div:eq(1) > div > div:eq(16) > div:eq(3) > div:eq(17) > div > div > div:eq(3) > div > div:eq(0) > span:eq(2) > span:eq(1) > span:eq(1)''', $'''Own Text''', $''''''] } TimeoutInSeconds: 60 ExtractedData=> DataFromWebPage
 # 3. TRATAMENTO DE DADOS: Extrai o valor da tabela e converte para número
 Text.ToNumber Text: DataFromWebPage[0][0] Number=> PrecoAtual
